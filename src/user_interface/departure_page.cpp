@@ -49,7 +49,7 @@ void Departure::show_journey(Journey_Data_Holder& data)
 {
     Departure::station_text = "Departure from: " + data.origin_station;
     String departure_text = "Line Nr: ";
-    String destination_station = "To: " + data.desination_station;
+    String destination_station = "To: " + data.destination_station;
     row_cnt = data.data.size();
     lv_table_set_row_cnt(Departure::departure_table, row_cnt + 1);
     
@@ -65,7 +65,7 @@ void Departure::show_journey(Journey_Data_Holder& data)
         lv_table_set_cell_value(Departure::departure_table, colums, 0, departure_data->departure_time.c_str());
         lv_table_set_cell_value(Departure::departure_table, colums, 1, departure_data->vehicle_number.c_str());
         // lv_table_set_cell_value(Departure::departure_table, colums, 2, departure_data->platform.c_str());
-        lv_table_set_cell_value(Departure::departure_table, colums, 2, data.desination_station.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 2, data.destination_station.c_str());
         colums++;
     }
 }
