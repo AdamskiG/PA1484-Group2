@@ -56,7 +56,7 @@ struct Journey_Data_Holder
     std::vector<Journey_Data*> data;
     String origin_station;
 
-    String desination_station;
+    String destination_station;
 
     // Functions to load and clear data
     void load_from_json(const String& json, String origin, String destination);

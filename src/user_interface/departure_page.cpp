@@ -24,10 +24,10 @@ void Departure::create()
 
 void Departure::show_departure(Departure_Data_Holder& data)
 {
-    /* Har inte testat if-satsen. Problemet är att det inte uppdaterar ordentligt när man byter station.
-    Datan hämtas men UI uppdateras inte. Funderar på om det är pga att det är pointern som inte uppdateras med lv_table_set_cell_value*/
     Departure::station_text = "Departure from: " + data.station;
     String departure_text = data.vehicle_filter + " Line Nr: ";
+    row_cnt = data.data.size();
+    lv_table_set_row_cnt(Departure::departure_table, row_cnt + 1);
     lv_table_set_cell_value(Departure::departure_table, 0, 0, station_text.c_str());
     lv_table_set_cell_value(Departure::departure_table, 0, 1, departure_text.c_str());
     lv_table_set_cell_value(Departure::departure_table, 0, 2, "Platform ");
@@ -50,6 +50,9 @@ void Departure::show_journey(Journey_Data_Holder& data)
     Departure::station_text = "Departure from: " + data.origin_station;
     String departure_text = "Line Nr: ";
     String destination_station = "To: " + data.desination_station;
+    row_cnt = data.data.size();
+    lv_table_set_row_cnt(Departure::departure_table, row_cnt + 1);
+    
     lv_table_set_cell_value(Departure::departure_table, 0, 0, station_text.c_str());
     lv_table_set_cell_value(Departure::departure_table, 0, 1, departure_text.c_str());
     lv_table_set_cell_value(Departure::departure_table, 0, 2, destination_station.c_str());

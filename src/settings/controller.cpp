@@ -71,7 +71,7 @@ void Controller::init()
 void Controller::on_confirm_btn_clicked(lv_event_t* event)
 {
     Controller* self = static_cast<Controller*>(lv_event_get_user_data(event));
-    self->update_departure();
+    self->update_departure_table();
 }
 
 void Controller::on_save_btn_clicked(lv_event_t *event)
@@ -169,7 +169,7 @@ bool Controller::load_settings(String& selected_station_option, String& selected
     return true;
 }
 
-void Controller::update_departure()
+void Controller::update_departure_table()
 {
     settings_p.get_selected();
 
@@ -184,6 +184,22 @@ void Controller::update_departure()
     Departure_Data_Holder data = sort.get_departure_times(depature_json_str, selected_station, selected_transport);
 
     departure_p.show_departure(data);
+}
+
+void Controller::update_journey_table()
+{
+    journey_p.get_selected();
+
+    this->departure_or_journey = true;
+
+    String origin_id = journey_p.get_origin_id();
+
+    String destination_id = journey_p.get_destination_id();
+
+    String journey_json_str = api.fetch_journey(origin_id, destination_id);
+    Journey_Data_Holder data = sort.get_journey_times(journey_json_str, origin_id, destination_id);
+
+    departure_p.show_journey(data);
 }
 
 void Controller::update_departure_page()

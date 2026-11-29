@@ -87,8 +87,8 @@ std::map<String, std::map<String, String>> Data_Sort::get_all_stations(String js
     return this->station_id_table;
 }
 
-Departure_Data_Holder Data_Sort::get_departure_times(const String& json_file, String station_name, String transport_type)
+Departure_Data_Holder Data_Sort::get_departure_times(const String& json_file, String origin, String destination)
 { 
-    this->departures.load_from_json(json_file, station_name, transport_type);
+    this->journey.load_from_json(json_file, origin, destination);
     return departures;
 }

@@ -10,6 +10,7 @@ class Departure : protected Ui
     lv_obj_t* departure_table = nullptr;
     inline static lv_obj_t* departure_label = nullptr;
     inline static String station_text = "";
+    int row_cnt = 1;
 
     public:
     Departure();

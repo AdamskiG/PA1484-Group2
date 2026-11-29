@@ -114,8 +114,10 @@ Journey_Data &Journey_Data::copy(Journey_Data &other)
     return *this;
 }
 
-void Journey_Data_Holder::load_from_json(const String &json, String area_name, String in_vehicle_filter)
+void Journey_Data_Holder::load_from_json(const String &json, String origin, String destination)
 {
+    this->origin_station = origin;
+    this->destination_station = destination;
     JsonDocument doc;
     deserializeJson(doc, json);
     JsonArray journey = doc["Trip"];

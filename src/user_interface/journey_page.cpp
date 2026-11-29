@@ -170,12 +170,12 @@ String Journey_Page::get_time()
     return this->time;
 }
 
-String Journey_Page::get_origin_station()
+String Journey_Page::get_origin_id()
 {
     return selected_origin_id;
 }
 
-String Journey_Page::get_destination_station()
+String Journey_Page::get_destination_id()
 {
     return selected_destination_id;
 }
