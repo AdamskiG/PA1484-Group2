@@ -60,11 +60,11 @@ void Controller::init()
     lv_obj_add_event_cb(settings_p.get_load_button(), on_load_btn_clicked, LV_EVENT_CLICKED, this);
 
     // Attempt to load settings from stored data
-    if (!load_settings_page())
-    {
-        // If failed, save the current settings as default data
-        save_settings_page();
-    }
+    // if (!load_settings_page())
+    // {
+    //     // If failed, save the current settings as default data
+    //     save_settings_page();
+    // }
 }
 
 

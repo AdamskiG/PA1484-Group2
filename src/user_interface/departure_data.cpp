@@ -63,20 +63,14 @@ void Departure_Data_Holder::load_from_json(const String& json_c_str, String area
     for (JsonVariant departure : departures)
     {
         Departure_Data* departure_data = new Departure_Data(departure);
-        data.push_back(departure_data);
-
-        // Discards the departure data if the vehicle type doesn't match
-        /*!!!!!!!! OBS !!!!! Detta är där felet ligger just nu då det finns osynliga bokstäver
-        Så det är därför jämförelsen inte funkar
-        */
-        // if (departure_data->vehicle_type == in_vehicle_filter)
-        // {
-        //     data.push_back(departure_data);
-        // }
-    //     else
-    //     {
-    //         delete departure_data;
-    //     }
+        if (departure_data->vehicle_type == in_vehicle_filter)
+        {
+            data.push_back(departure_data);
+        }
+        else
+        {
+            delete departure_data;
+        }
     }
 }
 

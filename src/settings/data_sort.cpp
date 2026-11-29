@@ -48,7 +48,7 @@ String Data_Sort::decipher_transport(int products)
     
     if((256 & products) != 0)
     {
-        type += "Boat\n";
+        type += "Ferry\n";
     }
 
     if((2 & products) != 0 || (4 & products) != 0 || (16 & products) != 0)
