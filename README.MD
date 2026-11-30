@@ -18,13 +18,17 @@ project:
 - What technologies it uses (ESP32, touchscreen, API, PlatformIO)
 - What the main functionality is
 
-This project is a system that displays departure information from stops in Karlskrona, which the user can choose from in a settings menu. The user can choose a stop and save it as their default, so departure data from that stop will be displayed when the device is restarted.
+This project is a system that displays departure information from stops in Karlskrona County, which the user can choose from in a settings menu. The user can choose a stop and save it as their default, allowing the settings to be restored upon pressing "load" or a device reset.
 
 This solves the problem of planning travel with public transport in Karlskrona by giving the user the ability to check what lines depart from from a certain stop and when.
 
-This system uses an ESP32 controller with a touchscreen as the interface. For accessing departure data, the Trafiklab Realtime APIs Trafiklab Stop Lookup and Trafiklab Timetables is used. For fetching all the stops, this project uses the ResRobot v2.1 Nearby Stops, also from Trafiklab. 
+This system uses an ESP32 microcontroller with a touchscreen as the interface, specifically developped and tested on a LilyGO T4 S3. In order to connect and run the code on the microcontroller, the software makes use of the PlatformIO IDE.
 
-This program should follow the University of Pennsylvania coding standard (link: https://www.engineering.upenn.edu/~cis1900/spring2015/style.html) with the exception of not using tab characters. This program uses tab characters. The program's main file connects to the WiFi and builds the UI on startup, and then updates them as needed. The UI is handled in a UI class, with a subclass for each tile. API calls are also handled in their own class. The system has a contoller class that gathera together functions from the other classes to, for example, build all of the UI. It is through this class that the main program accesses functions from other classes.
+For accessing departure data, the Trafiklab Realtime APIs Trafiklab Stop Lookup and Trafiklab Timetables is used. For fetching all the stops, this project uses the ResRobot v2.1 Nearby Stops, also from Trafiklab. 
+
+This program follows the University of Pennsylvania coding standard (link: https://www.engineering.upenn.edu/~cis1900/spring2015/style.html) with the exception of not using tab characters. This program uses tab characters.
+
+The program's main file connects to the WiFi and builds the UI on startup, and then updates them as needed. The UI is handled in a UI class, with a subclass for each tile. API calls are also handled in their own class. The system has a contoller class that gathera together functions from the other classes to, for example, build all of the UI. It is through this class that the main program accesses functions from other classes.
 
 ## Getting started
 This section should guide a new developer through the steps of how to set up the
@@ -55,19 +59,21 @@ Examples of things to describe:
 - How to operate the program (e.g., touchscreen interaction)
 
 - Add a file called "secrets.h" under the "Projects" folder, found in the repo's root directory
-- Insert the SSID and Password for the WiFi connection you're using to connect to the internet. They should be written according to the following format:
-- - static const char* WIFI_SSID     = "[*insert SSID*]";
-- - static const char* WIFI_PASSWORD = "[*insert password*]";
-- Open up the PlatformIO tab, which is added by the PlatformIO IDE extension
-- Expand the "Default" folder, and the "General" folder contained within it.
-- Click "Build All", which is contained within the previously expanded "General" folder.
-- Wait for the program to finish building. It could take a while.
-- Once the program has finished building, connect the LilyGO device to your computer through a cable.
+This "secrets.h" file will contain the necessary information for the device to connect to your local WiFi, that being its SSID and password. This should be written down within the file using the following format:
+```cpp
+static const char* WIFI_SSID     = "X"; // Replace X with your WiFi's SSID, keep the quotes around it
+static const char* WIFI_PASSWORD = "Y"; // Replace X with your WiFi's Password, keep the quotes around it
+```
+- Build the project
+The option to build the program is located within the PlatformIO tab, under the "Default" folder, within the "General" folder. Simply double-click the "Build All" option. It may take a while for it to fully upload, though.
+- Connect the ESP32 device to your computer through a wire
 - Put the LilyGO device in download mode.
-- - Download mode can be activated by holding down the BOOT button, pressing and releasing the RESET button as the BOOT button is still being held, and then releasing the BOOT button.
-- Press the "Upload All" button, once again found under the "General" folder.
-- Wait for the program to finish uploading
+Download mode can be activated by holding down the BOOT button, pressing and releasing the RESET button as the BOOT button is still being held, and then releasing the BOOT button.
+- Upload the files to the device
+Within the same folder as the "Build All" option, there is an "Upload All" option. Double-click that, and wait for that to finish. This can also take a while.
 - Done!
+
+Once the program has been fully installed, simply select your desired station and desired transportation option. When the "Select Option"
 
 ## Features
 Lastly, write which of the user stories you did and didn't develop in this project,
