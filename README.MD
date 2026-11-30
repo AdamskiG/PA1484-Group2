@@ -18,6 +18,12 @@ project:
 - What technologies it uses (ESP32, touchscreen, API, PlatformIO)
 - What the main functionality is
 
+This project is a system that displays departure information from stops in Karlskrona, which the user can choose from in a settings menu. The user can choose a stop and save it as their default, so departure data from that stop will be displayed when the device is restarted.
+
+This solves the problem of planning travel with public transport in Karlskrona by giving the user the ability to check what lines depart from from a certain stop and when.
+
+This system uses an ESP32 controller with a touchscreen as the interface. For accessing departure data, the Trafiklab Realtime APIs Trafiklab Stop Lookup and Trafiklab Timetables is used. For fetching all the stops, this project uses the ResRobot v2.1 Nearby Stops, also from Trafiklab. 
+
 ## Getting started
 This section should guide a new developer through the steps of how to set up the
 project and install the dependencies they need to start developing.
