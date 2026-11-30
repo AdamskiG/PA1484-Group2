@@ -60,20 +60,26 @@ Examples of things to describe:
 
 - Add a file called "secrets.h" under the "Projects" folder, found in the repo's root directory
 This "secrets.h" file will contain the necessary information for the device to connect to your local WiFi, that being its SSID and password. This should be written down within the file using the following format:
+
 ```cpp
 static const char* WIFI_SSID     = "X"; // Replace X with your WiFi's SSID, keep the quotes around it
 static const char* WIFI_PASSWORD = "Y"; // Replace X with your WiFi's Password, keep the quotes around it
 ```
 - Build the project
+
 The option to build the program is located within the PlatformIO tab, under the "Default" folder, within the "General" folder. Simply double-click the "Build All" option. It may take a while for it to fully upload, though.
 - Connect the ESP32 device to your computer through a wire
 - Put the LilyGO device in download mode.
+
 Download mode can be activated by holding down the BOOT button, pressing and releasing the RESET button as the BOOT button is still being held, and then releasing the BOOT button.
 - Upload the files to the device
 Within the same folder as the "Build All" option, there is an "Upload All" option. Double-click that, and wait for that to finish. This can also take a while.
 - Done!
 
-Once the program has been fully installed, simply select your desired station and desired transportation option. When the "Select Option"
+
+Once the program has been fully installed, navigate to the Settings screen by swiping on the touch screen. On the settings page, select your desired station and desired transportation option. When the "Select" button is pushed, the Departure Page should now be displaying the stops for that area.
+
+Pressing the "Save" button will save the current settings as the default options. Whatever is stored as the default options is what will show up when the device is reset, or the "Load" button is pushed.
 
 ## Features
 Lastly, write which of the user stories you did and didn't develop in this project,
@@ -85,12 +91,12 @@ in the form of a checklist. Like this:
 - [x] US3.2B: As a user, I want to select different stops from US1.2B.
 - [ ] US3.2C: As a user, I want to search and select different stops for US1.2B.
 - [x] US3.3: As a user, I want to select a transport type (bus, train, ferry, and all) using a dropdown.
-- [?] US3.4: As a user, I want to save my current settings as the default and have them restored when the device restarts.
-- [?] US3.5: As a user, I want to reset my current settings to the stored default settings.
-- [?] US4.1: As a user, I want the live departure data to update automatically in 60 seconds.
-- [?] US4.2B: As a user, I want to manually refresh the departure data with a button in the settings screen.
+- [x] US3.4: As a user, I want to save my current settings as the default and have them restored when the device restarts.
+- [x] US3.5: As a user, I want to reset my current settings to the stored default settings.
+- [x] US4.1: As a user, I want the live departure data to update automatically in 60 seconds.
+- [x] US4.2B: As a user, I want to manually refresh the departure data with a button in the settings screen.
 - [x] US4.3: As a user, I want to see the current Wi-Fi connection and live data status on the settings screen.
 - [x] US5.1: As a user, I want to access a journey selection screen.
-- [?] US5.2: As a user, I want to select a starting stop and a final destination stop.
+- [x] US5.2: As a user, I want to select a starting stop and a final destination stop.
 - [ ] US5.2B: As a user, I want to search for and select a starting stop and a final destination stop for US5.3.
 - [ ] US5.3B: As a user, I want to see the top matching journey, based on arrival time to the final destination, that shows the departure time for each immediate stop where I must change transportation.
