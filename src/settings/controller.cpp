@@ -3,32 +3,16 @@
 Controller::Controller(const String& KEY, const String& KEY_RES)
     : api(KEY, KEY_RES)
 {
-    // journey_p = new Journey_Page();
-    // settings_p = new Settings();
-    // departure_p = new Departure();
-    // front_p = new Front_Page();
-
-    // api = new Api(KEY, KEY_RES);
-    // sort = new Data_Sort();
 }
 
 Controller::~Controller()
 {
-    // delete journey_p;
-    // delete settings_p;
-    // delete departure_p;
-    // delete front_p;
-
-    // delete api;
-    // delete sort;
 }
 
 void Controller::init()
 {
     // Allocate memory for save
     EEPROM.begin(SAVE_BUF);
-
-
 
     // Initialize Front Page
     front_p.create();
