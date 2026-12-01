@@ -14,6 +14,8 @@ class Journey_Page : public Ui
     inline static lv_obj_t* destination_dropdown = nullptr;
     inline static lv_obj_t* journey_confirm_btn = nullptr;
     
+    lv_group_t* group;
+
     String selected_origin_option;
     String selected_origin_id;
     String selected_destination_option;
