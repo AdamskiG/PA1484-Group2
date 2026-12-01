@@ -5,13 +5,13 @@ This project is a system that displays departure information from stops in Karls
 
 This solves the problem of planning travel with public transport in Karlskrona by giving the user the ability to check what lines depart from from a certain stop and when.
 
-This system uses an ESP32 microcontroller with a touchscreen as the interface, specifically developped and tested on a LilyGO T4 S3. In order to connect and run the code on the microcontroller, the software makes use of the PlatformIO IDE.
+This system uses an ESP32 microcontroller with a touchscreen as the interface, specifically developed and tested on a LilyGO T4 S3. In order to connect and run the code on the microcontroller, the software makes use of the PlatformIO IDE.
 
-For accessing departure data, the Trafiklab Realtime APIs Trafiklab Stop Lookup and Trafiklab Timetables is used. For fetching all the stops, this project uses the ResRobot v2.1 Nearby Stops, also from Trafiklab. 
+For accessing departure data, the Trafiklab Realtime APIs Trafiklab Stop Lookup and Trafiklab Timetables are used. For fetching all the stops, this project uses the ResRobot v2.1 Nearby Stops, also from Trafiklab. 
 
 This program follows the University of Pennsylvania coding standard (link: https://www.engineering.upenn.edu/~cis1900/spring2015/style.html) with the exception of not using tab characters. This program uses tab characters.
 
-The program's main file connects to the WiFi and builds the UI on startup, and then updates them as needed. The UI is handled in a UI class, with a subclass for each tile. API calls are also handled in their own class. The system has a contoller class that gathera together functions from the other classes to, for example, build all of the UI. It is through this class that the main program accesses functions from other classes.
+The program's main file connects to the WiFi and builds the UI on startup, and then updates them as needed. The UI is handled in a UI class, with a subclass for each tile. API calls are also handled in their own class. The system has a contoller class that gathers together functions from the other classes into larger functions to, for example, build all of the UI. It also contains some smaller functions for things like fetching data and updating the UI. It is through this class that the main program accesses functions from other classes.
 
 ## Getting started
 
