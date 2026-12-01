@@ -12,8 +12,12 @@ class Ui
     inline static String station_names = "";
     inline static lv_obj_t* tileview = nullptr;
     inline static std::map<String, std::map<String, String>> station_id_table{};
-    static void set_all_station_options();
-    
+
+    /* sets attribute station_names to a string with 
+    names of all stations in Karlskrona with \n between them, 
+    for putting into dropdowns */
+    static void set_all_station_options(); 
+
     public:
     Ui();
     virtual ~Ui();

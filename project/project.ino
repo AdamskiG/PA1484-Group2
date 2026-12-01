@@ -77,15 +77,17 @@ void loop()
   lv_timer_handler();
   delay(5);
 
-  // might work, should update the parts of the ui that need it, i.e data
+  // getting time in ms since program start
   unsigned long current_time = millis();
 
+  // updates WiFi status
   if(current_time - time_last_updated_WiFi_status >= interval_time_UI)
   {
     main_control->update_WiFi_status();
     time_last_updated_WiFi_status = current_time;
   }
 
+  // updates departure data
   if(current_time - time_last_fetched_data >= interval_time_departure_data)
   {
     main_control->update_departure_page();
