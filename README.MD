@@ -58,8 +58,6 @@ On the settings page, select your desired station and desired transportation opt
 Pressing the "Save" button will save the current settings as the default options. Whatever is stored as the default options is what will show up when the device is reset, or the "Load" button is pushed.
 
 ## Features
-Lastly, write which of the user stories you did and didn't develop in this project,
-in the form of a checklist. Like this:
 - [x] US1.1: As a user, I want to see a starting screen displaying the project name, current program version, group number, and members' names.
 - [x] US1.2B: As a user, I want to see the departure screen showing departure data; departure time, line, destination, and departure status for any destinations in Karlskrona using live data from Trafiklab.
 - [x] US2.1: As a user, I want to navigate between different screens by sliding a finger over the touchscreen.
