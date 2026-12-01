@@ -39,7 +39,7 @@ Once you have a functional PlatformIO IDE, all you'll need to do is copy this re
 This "secrets.h" file will contain the necessary information for the device to connect to your local WiFi, that being its SSID and password. This should be written down within the file using the following format:
 ```cpp
 static const char* WIFI_SSID     = "X"; // Replace X with your WiFi's SSID, keep the quotes around it
-static const char* WIFI_PASSWORD = "Y"; // Replace X with your WiFi's Password, keep the quotes around it
+static const char* WIFI_PASSWORD = "Y"; // Replace Y with your WiFi's Password, keep the quotes around it
 ```
 - Build the project
 
