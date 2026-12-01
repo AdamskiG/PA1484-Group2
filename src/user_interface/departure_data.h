@@ -14,19 +14,18 @@ struct Departure_Data
     String destination_name;
 
     // Constructors
-    Departure_Data(Departure_Data& other);
+    Departure_Data(const Departure_Data& other) = default;
     Departure_Data(JsonVariant& departure);
 
-    Departure_Data& operator=(Departure_Data& other);
+    Departure_Data& operator=(Departure_Data& other) = default;
 
-    Departure_Data& copy(Departure_Data& other);
 };
 
 // Struct that holds all necessary departure data in a string
 // Is able to generate a departure data list when given a valid json as a char array
 struct Departure_Data_Holder
 {
-    std::vector<Departure_Data*> data;
+    std::vector<Departure_Data> data;
     String station;
 
     String vehicle_filter;
@@ -43,22 +42,21 @@ struct Journey_Data
     String vehicle_number;
 
     // Constructors
-    Journey_Data(Journey_Data& other);
+    Journey_Data(const Journey_Data& other) = default;
     Journey_Data(JsonVariant& journey_data);
 
-    Journey_Data& operator=(Journey_Data& other);
+    Journey_Data& operator=(Journey_Data& other) = default;
 
-    Journey_Data& copy(Journey_Data& other);
 };
 
 struct Journey_Data_Holder
 {
-    std::vector<Journey_Data*> data;
+    std::vector<Journey_Data> data;
     String origin_station;
 
     String destination_station;
 
     // Functions to load and clear data
-    void load_from_json(const String& json, String origin, String destination);
+    void load_journey_from_json(const String& json, String origin, String destination);
     void clear();
 };

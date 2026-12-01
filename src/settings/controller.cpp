@@ -54,17 +54,13 @@ void Controller::init()
 
     // Connect Settings Page button press events to Controller
     lv_obj_add_event_cb(settings_p.get_confirmed_button(), on_confirm_btn_clicked, LV_EVENT_CLICKED, this);
+    lv_obj_add_event_cb(settings_p.get_update_button(), on_confirm_btn_clicked, LV_EVENT_CLICKED, this);
+    lv_obj_add_event_cb(journey_p.get_confirm_button(), on_confirm_journey_clicked, LV_EVENT_CLICKED, this);
     Serial.printf("confirm_btn functionality implemented\n");
     lv_obj_add_event_cb(settings_p.get_save_button(), on_save_btn_clicked, LV_EVENT_CLICKED, this);
     
     lv_obj_add_event_cb(settings_p.get_load_button(), on_load_btn_clicked, LV_EVENT_CLICKED, this);
 
-    // Attempt to load settings from stored data
-    // if (!load_settings_page())
-    // {
-    //     // If failed, save the current settings as default data
-    //     save_settings_page();
-    // }
 }
 
 
@@ -72,6 +68,12 @@ void Controller::on_confirm_btn_clicked(lv_event_t* event)
 {
     Controller* self = static_cast<Controller*>(lv_event_get_user_data(event));
     self->update_departure_table();
+}
+
+void Controller::on_confirm_journey_clicked(lv_event_t *event)
+{
+    Controller* self = static_cast<Controller*>(lv_event_get_user_data(event));
+    self->update_journey_table();
 }
 
 void Controller::on_save_btn_clicked(lv_event_t *event)
@@ -173,7 +175,8 @@ void Controller::update_departure_table()
 {
     settings_p.get_selected();
 
-    this->departure_or_journey = true;
+    this->departure = true;
+    this->journey = false;
 
     String station_id = settings_p.get_station_id();
 
@@ -190,11 +193,13 @@ void Controller::update_journey_table()
 {
     journey_p.get_selected();
 
-    this->departure_or_journey = true;
+    this->journey = true;
+    this->departure = false;
 
     String origin_id = journey_p.get_origin_id();
-
     String destination_id = journey_p.get_destination_id();
+    String selected_origin = journey_p.get_origin();
+    String selected_destination = journey_p.get_destination();
 
     String journey_json_str = api.fetch_journey(origin_id, destination_id);
     Journey_Data_Holder data = sort.get_journey_times(journey_json_str, origin_id, destination_id);
@@ -204,17 +209,10 @@ void Controller::update_journey_table()
 
 void Controller::update_departure_page()
 {
-    settings_p.get_selected();
-
-    String station_id = settings_p.get_station_id();
-
-    String selected_station = settings_p.get_station();
-    String selected_transport = settings_p.get_transport();
-
-    String depature_json_str = api.fetch_departures(station_id);
-    Departure_Data_Holder data = sort.get_departure_times(depature_json_str, selected_station, selected_transport);
-
-    departure_p.show_departure(data);
+    if(journey)
+        update_journey_table();
+    if(departure)
+        update_departure_table;
 }
 
 void Controller::update_WiFi_status()

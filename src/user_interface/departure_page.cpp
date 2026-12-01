@@ -34,13 +34,13 @@ void Departure::show_departure(Departure_Data_Holder& data)
     lv_table_set_cell_value(Departure::departure_table, 0, 3, "To ");
 
     int colums = 1;
-    for(Departure_Data* departure_data : data.data)
+    for(Departure_Data& departure_data : data.data)
     {
         Serial.printf("I'm here_ inside");
-        lv_table_set_cell_value(Departure::departure_table, colums, 0, departure_data->departure_time.c_str());
-        lv_table_set_cell_value(Departure::departure_table, colums, 1, departure_data->vehicle_number.c_str());
-        lv_table_set_cell_value(Departure::departure_table, colums, 2, departure_data->platform.c_str());
-        lv_table_set_cell_value(Departure::departure_table, colums, 3, departure_data->destination_name.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 0, departure_data.departure_time.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 1, departure_data.vehicle_number.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 2, departure_data.platform.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 3, departure_data.destination_name.c_str());
         colums++;
     }
 }
@@ -56,16 +56,16 @@ void Departure::show_journey(Journey_Data_Holder& data)
     lv_table_set_cell_value(Departure::departure_table, 0, 0, station_text.c_str());
     lv_table_set_cell_value(Departure::departure_table, 0, 1, departure_text.c_str());
     lv_table_set_cell_value(Departure::departure_table, 0, 2, destination_station.c_str());
-    // lv_table_set_cell_value(Departure::departure_table, 0, 3, destination_station.c_str());
+    lv_table_set_cell_value(Departure::departure_table, 0, 3, "Arrival time");
 
     int colums = 1;
-    for(Journey_Data* departure_data : data.data)
+    for(Journey_Data& jouney_info : data.data)
     {
         Serial.printf("I'm here_ inside");
-        lv_table_set_cell_value(Departure::departure_table, colums, 0, departure_data->departure_time.c_str());
-        lv_table_set_cell_value(Departure::departure_table, colums, 1, departure_data->vehicle_number.c_str());
-        // lv_table_set_cell_value(Departure::departure_table, colums, 2, departure_data->platform.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 0, jouney_info.departure_time.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 1, jouney_info.vehicle_number.c_str());
         lv_table_set_cell_value(Departure::departure_table, colums, 2, data.destination_station.c_str());
+        lv_table_set_cell_value(Departure::departure_table, colums, 3, jouney_info.arrival_time.c_str());
         colums++;
     }
 }

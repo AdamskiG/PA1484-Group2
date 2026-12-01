@@ -1,11 +1,5 @@
 #include "departure_data.h"
 
-// Copy constructor
-Departure_Data::Departure_Data(Departure_Data &other)
-{
-    copy(other);
-}
-
 // Constructs departure data based on a given ArduinoJson JsonObject
 // Assumes json follows the structure of Trafiklab Realtime API's departure data
 Departure_Data::Departure_Data(JsonVariant& departure_data)
@@ -22,23 +16,6 @@ Departure_Data::Departure_Data(JsonVariant& departure_data)
 
     JsonObject destination = route["destination"];
     this->destination_name = destination["name"].as<String>();
-}
-
-// Equals operator
-Departure_Data &Departure_Data::operator=(Departure_Data &other)
-{
-    return copy(other);
-}
-
-// Copy all variables of other to this
-Departure_Data &Departure_Data::copy(Departure_Data &other)
-{
-    departure_time = other.departure_time;
-    vehicle_type = other.vehicle_type;
-    vehicle_number = other.vehicle_number;
-    destination_name = other.destination_name;
-    platform = other.platform;
-    return *this;
 }
 
 // Constructs departure data list based on a character string
@@ -62,14 +39,10 @@ void Departure_Data_Holder::load_from_json(const String& json_c_str, String area
     // Creates departure data vector by iterating through the json's departures
     for (JsonVariant departure : departures)
     {
-        Departure_Data* departure_data = new Departure_Data(departure);
-        if (departure_data->vehicle_type == in_vehicle_filter)
+        Departure_Data departure_data(departure);
+        if (departure_data.vehicle_type == in_vehicle_filter)
         {
             data.push_back(departure_data);
-        }
-        else
-        {
-            delete departure_data;
         }
     }
 }
@@ -79,43 +52,21 @@ void Departure_Data_Holder::clear()
 {
     station.clear();
     vehicle_filter.clear();
-
-    // Remove the data at each pointer in the departure data list
-    for (Departure_Data* departure_data : data)
-        delete departure_data;
     data.clear();
-}
-
-Journey_Data::Journey_Data(Journey_Data &other)
-{
-    copy(other);
 }
 
 Journey_Data::Journey_Data(JsonVariant& journey_data)
 {
     String departure = journey_data["Origin"]["time"];
-    this->departure_time = departure.substring(0,4);
+    this->departure_time = departure.substring(0,5);
     String arrival = journey_data["Destination"]["time"];
-    this->arrival_time = arrival.substring(0,4);
+    this->arrival_time = arrival.substring(0,5);
     this->vehicle_number = journey_data["Leglist"]["Leg"]["Product"]["line"].as<String>();
 }
 
-Journey_Data &Journey_Data::operator=(Journey_Data &other)
+void Journey_Data_Holder::load_journey_from_json(const String &json, String origin, String destination)
 {
-    return copy(other);
-}
-
-Journey_Data &Journey_Data::copy(Journey_Data &other)
-{
-    departure_time = other.departure_time;
-    arrival_time = other.arrival_time;
-    vehicle_number = other.vehicle_number;
-
-    return *this;
-}
-
-void Journey_Data_Holder::load_from_json(const String &json, String origin, String destination)
-{
+    clear();
     this->origin_station = origin;
     this->destination_station = destination;
     JsonDocument doc;
@@ -124,7 +75,14 @@ void Journey_Data_Holder::load_from_json(const String &json, String origin, Stri
 
     for(JsonVariant journey_info : journey)
     {
-        Journey_Data* journey_stats = new Journey_Data(journey_info);
+        Journey_Data journey_stats(journey_info);
         data.push_back(journey_stats);
     }
+}
+
+void Journey_Data_Holder::clear()
+{
+    origin_station.clear();
+    destination_station.clear();
+    data.clear();
 }

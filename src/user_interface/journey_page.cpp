@@ -21,7 +21,6 @@ void Journey_Page::create()
 
     this->create_orgin_dropdown(Journey_Page::journey_tile);
     create_destination_dropdown(Journey_Page::journey_tile);
-    create_time_dropdown(Journey_Page::journey_tile);
     create_confirm_btn(Journey_Page::journey_tile);
     
 }
@@ -34,38 +33,6 @@ void Journey_Page::set_origin_dropdown()
 void Journey_Page::set_destination_dropdown()
 {
     lv_dropdown_set_options(Journey_Page::destination_dropdown, station_names.c_str());
-}
-
-void Journey_Page::set_time_dropdown()
-{
-    std::stringstream hour_string;
-    for(int i = 0; i < 24; i++){
-        if(i < 10)
-        {
-            hour_string << std::setw(2) << std::setfill('0') << i << "\n";
-        }
-        else{
-            hour_string << i << "\n";
-        }
-    }
-
-    std::string hours = hour_string.str();
-    hours.pop_back();
-    lv_dropdown_set_options(Journey_Page::hour_dropdown, hours.c_str());
-
-    std::stringstream minutes_string;
-    for(int i = 0; i < 60; i++){
-        if(i < 10)
-        {
-            minutes_string << std::setw(2) << std::setfill('0') << i << "\n";
-        }
-        else{
-            minutes_string << i << "\n";
-        }
-    }
-    std::string minutes = minutes_string.str();
-    minutes.pop_back();
-    lv_dropdown_set_options(Journey_Page::minutes_dropdown, minutes.c_str());
 }
 
 // Creates a dropdown option for the stations to chose between.
@@ -93,23 +60,6 @@ void Journey_Page::create_destination_dropdown(lv_obj_t* parent)
     set_destination_dropdown();
 }
 
-void Journey_Page::create_time_dropdown(lv_obj_t* parent)
-{
-    Journey_Page::hour_dropdown = lv_dropdown_create(parent);
-    Journey_Page::minutes_dropdown = lv_dropdown_create(parent);
-    lv_obj_t* time_label = lv_label_create(parent);
-    lv_obj_t* time_dot = lv_label_create(parent);
-    lv_obj_set_size(Journey_Page::hour_dropdown, 100, 60);
-    lv_obj_set_size(Journey_Page::minutes_dropdown, 100, 60);
-    lv_obj_align_to(time_label, Journey_Page::destination_dropdown, LV_ALIGN_CENTER, -40, 40);
-    lv_obj_align_to(Journey_Page::hour_dropdown, time_label, LV_ALIGN_CENTER, -30, 50);
-    lv_obj_align_to(time_dot, Journey_Page::hour_dropdown, LV_ALIGN_RIGHT_MID, 60, 0);
-    lv_obj_align_to(Journey_Page::minutes_dropdown, time_dot, LV_ALIGN_LEFT_MID, 20, 0);
-    lv_label_set_text(time_label, "Arrival Time:");
-    lv_label_set_text(time_dot, " : ");
-    set_time_dropdown();
-}
-
 void Journey_Page::create_confirm_btn(lv_obj_t* parent)
 {
     Journey_Page::journey_confirm_btn = lv_btn_create(parent);
@@ -117,7 +67,7 @@ void Journey_Page::create_confirm_btn(lv_obj_t* parent)
     btn_label = lv_label_create(journey_confirm_btn);
     lv_label_set_text(btn_label, "Select");
     lv_obj_center(btn_label);
-    lv_obj_align_to(Journey_Page::journey_confirm_btn, Journey_Page::hour_dropdown, LV_ALIGN_CENTER, 40, 60);
+    lv_obj_align_to(Journey_Page::journey_confirm_btn, Journey_Page::destination_dropdown, LV_ALIGN_CENTER, -50, 60);
     lv_obj_set_size(Journey_Page::journey_confirm_btn, 150, 50);
     lv_obj_add_flag(Journey_Page::journey_confirm_btn, LV_OBJ_FLAG_CLICKABLE);
 }
@@ -153,21 +103,33 @@ void Journey_Page::get_selected()
     Journey_Page::selected_destination_option = String(destination_buffer, destination_len);
     Journey_Page::selected_origin_id = station_id_table[selected_origin_option].begin()->first;
     Journey_Page::selected_destination_id = station_id_table[selected_destination_option].begin()->first;
-
+    
+    Serial.printf(selected_origin_option.c_str());
+    Serial.printf("\n");
+    Serial.printf(selected_destination_option.c_str());
+    Serial.printf("\n");
+    Serial.printf(selected_origin_id.c_str());
+    Serial.printf("\n");
+    Serial.printf(selected_destination_id.c_str());
+    Serial.printf("\n");
+    
     delete[] origin_buffer;
     delete[] destination_buffer;
 }
 
-String Journey_Page::get_time()
+lv_obj_t *Journey_Page::get_confirm_button()
 {
-    char* hour_buffer = new char[buff_size];
-    char* minutes_buffer = new char[buff_size];
-    lv_dropdown_get_selected_str(Journey_Page::hour_dropdown, hour_buffer, buff_size);
-    lv_dropdown_get_selected_str(Journey_Page::destination_dropdown, minutes_buffer, buff_size);
-    String hours = String(hour_buffer);
-    String minutes = String(minutes_buffer);
-    this->time = hours + ":" + minutes;
-    return this->time;
+    return Journey_Page::journey_confirm_btn;
+}
+
+String Journey_Page::get_origin()
+{
+    return selected_origin_option;
+}
+
+String Journey_Page::get_destination()
+{
+    return selected_destination_option;
 }
 
 String Journey_Page::get_origin_id()

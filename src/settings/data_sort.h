@@ -21,7 +21,7 @@ class Data_Sort
     Data_Sort();
     ~Data_Sort();
     std::map<String, std::map<String, String>> get_all_stations(String json_file);
-    Departure_Data_Holder get_departure_times(const String& json_file, String station_name, String transport_type);
-    Journey_Data_Holder get_journey_times(const String& json_file, String origin, String destination);
+    const Departure_Data_Holder& get_departure_times(const String& json_file, String station_name, String transport_type);
+    const Journey_Data_Holder& get_journey_times(const String& json_file, String origin, String destination);
     
 };

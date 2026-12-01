@@ -95,16 +95,25 @@ void Settings::buttons_create(lv_obj_t *parent)
     btn_label = lv_label_create(confirm_btn);
     lv_label_set_text(btn_label, "Select");
     lv_obj_center(btn_label);
-    lv_obj_align_to(Settings::confirm_btn, Settings::transport_dropdown, LV_ALIGN_CENTER, -50, 60);
+    lv_obj_align_to(Settings::confirm_btn, Settings::transport_dropdown, LV_ALIGN_CENTER, -120, 60);
     lv_obj_set_size(Settings::confirm_btn, 150, 50);
     lv_obj_add_flag(Settings::confirm_btn, LV_OBJ_FLAG_CLICKABLE);
+    
+    Settings::update_btn = lv_btn_create(parent);
+    lv_obj_t* update_btn_label;
+    update_btn_label = lv_label_create(Settings::update_btn);
+    lv_label_set_text(update_btn_label, "Reload");
+    lv_obj_center(update_btn_label);
+    lv_obj_align_to(Settings::update_btn, Settings::confirm_btn, LV_ALIGN_OUT_RIGHT_MID, 20, -7);
+    lv_obj_set_size(Settings::update_btn, 150, 50);
+    lv_obj_add_flag(Settings::update_btn, LV_OBJ_FLAG_CLICKABLE);
 
     Settings::save_btn = lv_btn_create(parent);
     lv_obj_t* save_btn_label;
     save_btn_label = lv_label_create(save_btn);
     lv_label_set_text(save_btn_label, "Save Settings");
     lv_obj_center(save_btn_label);
-    lv_obj_align_to(Settings::save_btn, Settings::confirm_btn, LV_ALIGN_CENTER, 0, 60);
+    lv_obj_align_to(Settings::save_btn, Settings::confirm_btn, LV_ALIGN_CENTER, -5, 60);
     lv_obj_set_size(Settings::save_btn, 150, 50);
     lv_obj_add_flag(Settings::save_btn, LV_OBJ_FLAG_CLICKABLE);
 
@@ -113,7 +122,7 @@ void Settings::buttons_create(lv_obj_t *parent)
     load_btn_label = lv_label_create(load_btn);
     lv_label_set_text(load_btn_label, "Load Settings");
     lv_obj_center(load_btn_label);
-    lv_obj_align_to(Settings::load_btn, Settings::confirm_btn, LV_ALIGN_CENTER, 0, 120);
+    lv_obj_align_to(Settings::load_btn, Settings::save_btn, LV_ALIGN_OUT_RIGHT_MID, 20, -7);
     lv_obj_set_size(Settings::load_btn, 150, 50);
     lv_obj_add_flag(Settings::load_btn, LV_OBJ_FLAG_CLICKABLE);
 }
@@ -146,6 +155,11 @@ void Settings::set_transport_dropdown()
 lv_obj_t* Settings::get_confirmed_button()
 {
     return Settings::confirm_btn;
+}
+
+lv_obj_t *Settings::get_update_button()
+{
+    return Settings::update_btn;
 }
 
 lv_obj_t* Settings::get_save_button()

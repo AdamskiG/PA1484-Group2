@@ -34,10 +34,12 @@ class Controller
     Api api;
     Data_Sort sort;
 
-    bool departure_or_journey;
+    bool departure = false;
+    bool journey = false;
 
     // Button events
     static void on_confirm_btn_clicked(lv_event_t* event);
+    static void on_confirm_journey_clicked(lv_event_t* event);
     static void on_save_btn_clicked(lv_event_t* event);
     static void on_load_btn_clicked(lv_event_t* event);
 

@@ -17,12 +17,11 @@ private:
     inline static lv_obj_t* transport_dropdown = nullptr;
 
     inline static lv_obj_t* confirm_btn = nullptr;
+    inline static lv_obj_t* update_btn = nullptr;
     inline static lv_obj_t* save_btn = nullptr;
     inline static lv_obj_t* load_btn = nullptr;
 
     inline static lv_obj_t* wifi_status_label = nullptr;
-
-    //Storing all the stations and their ID together with their transportation types
     
     //Here the current selected options are stored as an array of characters.
     
@@ -33,8 +32,6 @@ private:
     void station_options(lv_obj_t* parent);
     void transport_options(lv_obj_t *parent);
     void buttons_create(lv_obj_t *parent);
-    // void on_save_btn_clicked(lv_event_t *event);
-    // void on_load_btn_clicked(lv_event_t *event);
     
     static void on_station_value_change(lv_event_t* event);
     static void on_transport_value_change(lv_event_t *event);
@@ -59,6 +56,7 @@ public:
 
     // Button getters
     lv_obj_t* get_confirmed_button();
+    lv_obj_t* get_update_button();
     lv_obj_t* get_save_button();
     lv_obj_t* get_load_button();
 

@@ -44,12 +44,15 @@ String Api::fetch_departures(String id)
 {
     String fetch_url = base_url + "/v1/departures/" + id + "/?key=" + key_departure;
     String response = fetch_data_string(fetch_url);
+    Serial.printf("fetched url");
     return response;
 }
 
 String Api::fetch_journey(String origin_id, String destination_id)
 {
-    String fetch_url = journey_url + origin_id + "&destId=" + destination_id + "&passlist=true&showPassingPoints=true&accessId=" + key_departure;
+    String fetch_url = journey_url + origin_id + "&destId=" + destination_id + "&passlist=true&showPassingPoints=true&accessId=" + key_lookup;
+    Serial.printf(fetch_url.c_str());
+    Serial.printf("\n");
     String response = fetch_data_string(fetch_url);
     return response;
 }
