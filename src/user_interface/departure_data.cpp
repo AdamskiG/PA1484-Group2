@@ -61,7 +61,8 @@ Journey_Data::Journey_Data(JsonVariant& journey_data)
     this->departure_time = departure.substring(0,5);
     String arrival = journey_data["Destination"]["time"];
     this->arrival_time = arrival.substring(0,5);
-    this->vehicle_number = journey_data["Leglist"]["Leg"]["Product"]["line"].as<String>();
+    this->vehicle_number = journey_data["LegList"]["Leg"][0]["Product"][0]["line"].as<String>();
+
 }
 
 void Journey_Data_Holder::load_journey_from_json(const String &json, String origin, String destination)

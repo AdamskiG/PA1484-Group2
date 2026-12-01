@@ -202,7 +202,7 @@ void Controller::update_journey_table()
     String selected_destination = journey_p.get_destination();
 
     String journey_json_str = api.fetch_journey(origin_id, destination_id);
-    Journey_Data_Holder data = sort.get_journey_times(journey_json_str, origin_id, destination_id);
+    Journey_Data_Holder data = sort.get_journey_times(journey_json_str, selected_origin, selected_destination);
 
     departure_p.show_journey(data);
 }
@@ -212,7 +212,7 @@ void Controller::update_departure_page()
     if(journey)
         update_journey_table();
     if(departure)
-        update_departure_table;
+        update_departure_table();
 }
 
 void Controller::update_WiFi_status()
