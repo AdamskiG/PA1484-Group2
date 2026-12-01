@@ -49,6 +49,7 @@ The option to build the program is located within the PlatformIO tab, under the 
 
 Download mode can be activated by holding down the BOOT button, pressing and releasing the RESET button as the BOOT button is still being held, and then releasing the BOOT button.
 - Upload the files to the device
+
 Within the same folder as the "Build All" option, there is an "Upload All" option. Double-click that, and wait for that to finish. This can also take a while.
 - Done!
 
