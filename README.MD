@@ -1,23 +1,6 @@
 # PA1484 – Software Development: Group 2 Project
 
-## Template information
-This template should help your team write a good README file for your project.
-(Your file should be named `README.md` in your project directory.) You are of
-course free to add more sections to your README if you want to.
-Readme-files on GitHub are formatted using Markdown. You can find information about
-how to format using Markdown here:
-https://docs.github.com/en/get-started/writing-on-github/getting-started-with-
-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
-Your README file should include the at least the following sections:
-
 ## Introduction
-This part should give a general introduction to your project. Briefly describe your
-project:
-- What the system does
-- What problem it solves
-- What technologies it uses (ESP32, touchscreen, API, PlatformIO)
-- What the main functionality is
-
 This project is a system that displays departure information from stops in Karlskrona County, which the user can choose from in a settings menu. The user can choose a stop and save it as their default, allowing the settings to be restored upon pressing "load" or a device reset.
 
 This solves the problem of planning travel with public transport in Karlskrona by giving the user the ability to check what lines depart from from a certain stop and when.
@@ -31,15 +14,14 @@ This program follows the University of Pennsylvania coding standard (link: https
 The program's main file connects to the WiFi and builds the UI on startup, and then updates them as needed. The UI is handled in a UI class, with a subclass for each tile. API calls are also handled in their own class. The system has a contoller class that gathera together functions from the other classes to, for example, build all of the UI. It is through this class that the main program accesses functions from other classes.
 
 ## Getting started
-This section should guide a new developer through the steps of how to set up the
-project and install the dependencies they need to start developing.
-It can include:
 
 ### Prerequisites
 
-- PlatformIO
-- A compatible LilyGO device, and a cable to connect it to your computer.
-- Compatible software to compile the PlatformIO C++ code. This guide in particular will focus on using Visual Studio Code.
+- PlatformIO IDE
+- An ESP32 Microcontroller, as well as a wire to connect it to your computer
+- Compatible software to compile the PlatformIO C++ code
+
+This guide in particular focuses on running the program on a LilyGO T4 S3 using Visual Studio Code.
 
 ### Installation
 
@@ -51,16 +33,10 @@ If you don't already have PlatformIO installed,
 Once you have a functional PlatformIO IDE, all you'll need to do is copy this repo from Github.
 
 ## Building and running
-This is where you explain how to make the project run.
-Examples of things to describe:
-- How to build/upload the program to the ESP32
-- What your startup procedure looks like
-- If the program accepts different arguments or modes
-- How to operate the program (e.g., touchscreen interaction)
 
 - Add a file called "secrets.h" under the "Projects" folder, found in the repo's root directory
-This "secrets.h" file will contain the necessary information for the device to connect to your local WiFi, that being its SSID and password. This should be written down within the file using the following format:
 
+This "secrets.h" file will contain the necessary information for the device to connect to your local WiFi, that being its SSID and password. This should be written down within the file using the following format:
 ```cpp
 static const char* WIFI_SSID     = "X"; // Replace X with your WiFi's SSID, keep the quotes around it
 static const char* WIFI_PASSWORD = "Y"; // Replace X with your WiFi's Password, keep the quotes around it
@@ -77,8 +53,8 @@ Within the same folder as the "Build All" option, there is an "Upload All" optio
 - Done!
 
 
-Once the program has been fully installed, navigate to the Settings screen by swiping on the touch screen. On the settings page, select your desired station and desired transportation option. When the "Select" button is pushed, the Departure Page should now be displaying the stops for that area.
-
+Once the program has been fully installed, you can navigate between its different pages by swiping horizontally on the touch screen.
+On the settings page, select your desired station and desired transportation option. When the "Select" button is pushed, the Departure Page should now be displaying the stops for that area. Selecting different options, or pressing "Refresh", will replace the information on the Departure Page with new data.
 Pressing the "Save" button will save the current settings as the default options. Whatever is stored as the default options is what will show up when the device is reset, or the "Load" button is pushed.
 
 ## Features
